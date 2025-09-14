@@ -48,5 +48,14 @@ fun handler(ctx: Context) {
 
 fun main() {
     val app = Javalin.create().start(7000)
-    app.get("/user", ::handler)
+    app.get("/user", ::handler).events {
+        it.serverStopped {
+            println("stopped?")
+        }
+    }
+    app.events {
+        it.serverStopped {
+            println("Server stopped?")
+        }
+    }
 }
